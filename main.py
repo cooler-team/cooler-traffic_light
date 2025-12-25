@@ -172,11 +172,11 @@ class TrafficManager:
                     wait_time = max(min_time, min(max_time, proportional_time))
 
                     # Determine status
-                    if count <= 2:
+                    if count <= ref_lane.low_threshold:
                         status = "LOW"
-                    elif count <= 5:
+                    elif count <= ref_lane.moderate_threshold:
                         status = "MODERATE"
-                    elif count <= 10:
+                    elif count <= ref_lane.high_threshold:
                         status = "HIGH"
                     else:
                         status = "CRITICAL"

@@ -44,6 +44,11 @@ class Lane:
     base_wait_time: int = 40
     min_wait_time: int = 20
     idle_multiplier: float = 5.0
+    
+    low_threshold: int = 3
+    moderate_threshold: int = 10
+    high_threshold: int = 20
+    critical_threshold: int = 30
 
     last_updated: float = field(default=0, init=False)
 
